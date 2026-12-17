@@ -5,7 +5,7 @@ import { areas, areaById } from '../data/areas'
 import { articleBySlug, readMinutes } from '../data/articles'
 import { areaPath, insightPath } from '../data/routes'
 import { Plate } from '../components/Plate'
-import { Accordion, Arrow, Checklist, Reveal } from '../components/ui'
+import { Accordion, Arrow, Checklist, ProcessSteps, Reveal } from '../components/ui'
 import { CtaBand, Panel } from '../components/blocks'
 import { firm } from '../data/firm'
 
@@ -47,13 +47,26 @@ export default function AreaPage({ id }: { id: string }) {
         </div>
       </section>
 
+      <section aria-labelledby="proc-h" className="border-t border-hair">
+        <div className="wrap grid gap-8 py-16 md:grid-cols-12 md:gap-10 md:py-24">
+          <div className="md:col-span-4">
+            <h2 id="proc-h" className="display m-0 text-[clamp(2rem,4vw,3.25rem)]">How it usually goes</h2>
+            <p className="mt-4 max-w-[30ch] text-subtle">The general shape of a typical matter. Yours may differ, and timing depends on the facts.</p>
+          </div>
+          <div className="md:col-span-8">
+            <ProcessSteps key={a.id} steps={a.process.steps} label={a.process.title} />
+            {a.id === 'real-estate-law' && <p className="mb-0 mt-10"><A to="/resources/closing-costs" className="link inline-flex items-center gap-2">Estimate your land transfer tax and closing costs <Arrow /></A></p>}
+          </div>
+        </div>
+      </section>
+
       <section aria-labelledby="bring-h" className="bg-stone">
         <div className="wrap grid gap-8 py-16 md:grid-cols-12 md:gap-10 md:py-24">
           <div className="md:col-span-4 md:sticky md:top-28 md:self-start">
             <h2 id="bring-h" className="display m-0 text-[clamp(2rem,4vw,3.25rem)]">Bring to the first call</h2>
             <p className="mt-4 max-w-[30ch] text-subtle">Tick them off as you find them. Missing something is fine. Call anyway.</p>
           </div>
-          <div className="md:col-span-8"><Checklist id={`bring-${a.id}`} items={a.bring} /></div>
+          <div className="md:col-span-8"><Checklist key={a.id} id={`bring-${a.id}`} items={a.bring} title={`${a.name}: bring to the first call`} /></div>
         </div>
       </section>
 

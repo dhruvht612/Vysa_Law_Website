@@ -12,12 +12,16 @@ import { Check } from 'lucide-react'
 import { track } from '../lib/analytics'
 
 const areaIds = [...areas.map((a) => a.id), 'not-sure'] as unknown as [string, ...string[]]
+const today = () => new Date().toLocaleDateString('en-CA') // YYYY-MM-DD in the visitor's time zone
 const schema = z.object({
   area: z.enum(areaIds, { message: 'Choose the closest match, or Not sure.' }),
   urgency: z.enum(['deadline', 'month', 'none'], { message: 'Choose one.' }),
   summary: z.string().trim().min(10, 'Please write a sentence or two about what is going on.').max(1500, 'Please keep this under 1,500 characters.'),
   deadline: z.string().trim().max(120, 'Please keep this short.'),
   language: z.enum(['English', 'Gujarati', 'Hindi']),
+  meeting: z.enum(['any', 'office', 'phone', 'video']),
+  preferredDate: z.string().refine((v) => v === '' || (/^\d{4}-\d{2}-\d{2}$/.test(v) && v >= today()), 'Choose today or a later date, or leave it blank.'),
+  preferredTime: z.enum(['any', 'morning', 'afternoon']),
   name: z.string().trim().min(2, 'Please enter your name.').max(100),
   phone: z.string().trim().refine((v) => v === '' || v.replace(/\D/g, '').length >= 10, 'Enter a phone number with its area code.'),
   email: z.string().trim().refine((v) => v === '' || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v), 'Enter a valid email address.'),
@@ -28,14 +32,19 @@ const schema = z.object({
 type Values = z.infer<typeof schema>
 
 const urgencyLabel: Record<Values['urgency'], string> = { deadline: 'There is a date in the next two weeks', month: 'Within the next month', none: 'No fixed date' }
+const meetingLabel: Record<Values['meeting'], string> = { any: 'No preference', office: 'In person at the Brampton office', phone: 'By phone', video: 'By video call' }
+const timeLabel: Record<Values['preferredTime'], string> = { any: 'Any time', morning: 'Morning', afternoon: 'Afternoon' }
 const steps: { title: string; fields: FieldPath<Values>[] }[] = [
   { title: 'The matter', fields: ['area', 'urgency'] },
-  { title: 'The details', fields: ['summary', 'deadline', 'language'] },
+  { title: 'The details', fields: ['summary', 'deadline', 'language', 'meeting', 'preferredDate', 'preferredTime'] },
   { title: 'Reaching you', fields: ['name', 'phone', 'email', 'contactMethod', 'consent'] },
   { title: 'Review', fields: [] },
 ]
-const empty: Values = { area: undefined as never, urgency: undefined as never, summary: '', deadline: '', language: 'English', name: '', phone: '', email: '', contactMethod: 'phone', consent: false, website: '' }
+const empty: Values = { area: undefined as never, urgency: undefined as never, summary: '', deadline: '', language: 'English', meeting: 'any', preferredDate: '', preferredTime: 'any', name: '', phone: '', email: '', contactMethod: 'phone', consent: false, website: '' }
 const ENDPOINT = import.meta.env.VITE_ENQUIRY_ENDPOINT
+// Optional link to the firm's own scheduling page (Cal.com, Calendly, Microsoft Bookings...). Only https links are used.
+const BOOKING = /^https:\/\//.test(import.meta.env.VITE_BOOKING_URL ?? '') ? import.meta.env.VITE_BOOKING_URL! : ''
+const MIN_FILL_MS = 5000 // four steps cannot be filled by a person this fast; bots usually do it at once
 
 function Err({ id, msg }: { id: string; msg?: string }) {
   return <p id={id} role="alert" className="m-0 mt-2 min-h-[1.5rem] text-[0.9375rem] text-[#9B1C2E]">{msg ?? ''}</p>
@@ -48,6 +57,7 @@ export default function Consultation() {
   const [failed, setFailed] = useState(false)
   const [copied, setCopied] = useState('')
   const headingRef = useRef<HTMLHeadingElement>(null)
+  const startedAt = useRef(Date.now())
   const { register, trigger, getValues, setError, handleSubmit, formState: { errors, isSubmitting }, reset, watch } = useForm<Values>({ resolver: zodResolver(schema), defaultValues: empty, mode: 'onTouched' })
 
   // Restores typed values if the preview host reloads the page (no storage, nothing persisted by the site itself).
@@ -79,6 +89,8 @@ export default function Consultation() {
       `Timing: ${urgencyLabel[v.urgency]}`,
       v.deadline ? `Date or deadline: ${v.deadline}` : '',
       `Preferred language: ${v.language}`,
+      `Meeting: ${meetingLabel[v.meeting]}`,
+      v.preferredDate || v.preferredTime !== 'any' ? `Preferred time: ${[v.preferredDate, timeLabel[v.preferredTime]].filter(Boolean).join(', ')}` : '',
     ],
     ['What is going on:', v.summary],
     [
@@ -90,7 +102,7 @@ export default function Consultation() {
   ].map((block) => block.filter(Boolean).join('\n')).join('\n\n')
 
   const onSubmit = handleSubmit(async (v) => {
-    if (v.website) { setDone('sent'); return } // honeypot tripped: quietly stop
+    if (v.website || Date.now() - startedAt.current < MIN_FILL_MS) { setDone('sent'); return } // honeypot or bot-speed: quietly stop
     if (!ENDPOINT) { track('Consultation prepared'); setDone('prepared'); return }
     try {
       const { website: _w, ...payload } = v; void _w
@@ -135,6 +147,9 @@ export default function Consultation() {
                     <span role="status" className="text-[0.9375rem] text-subtle">{copied}</span>
                   </div>
                 </>
+              )}
+              {BOOKING && (
+                <p className="mt-8 max-w-[56ch] border-t border-hair pt-6">Would you rather choose a time yourself? <a href={BOOKING} className="link" target="_blank" rel="noopener noreferrer">Pick a consultation time<span className="sr-only"> (opens the firm’s booking page in a new tab)</span></a>.</p>
               )}
             </div>
           ) : (
@@ -187,6 +202,31 @@ export default function Consultation() {
                       <option>English</option><option>Gujarati</option><option>Hindi</option>
                     </select>
                   </div>
+                  <div className="grid gap-6 border-t border-hair pt-8">
+                    <div>
+                      <p className="m-0 text-[1.0625rem] font-medium">If you would like a consultation</p>
+                      <p className="m-0 mt-1 text-[0.9375rem] text-subtle">Optional. Office hours are {firm.hours.weekdays.toLowerCase()}; {firm.hours.weekend.toLowerCase()}. The firm will confirm a time with you; nothing is booked yet.</p>
+                    </div>
+                    <div>
+                      <label htmlFor="meeting" className="block text-[1.0625rem] font-medium">How would you like to meet?</label>
+                      <select id="meeting" className="field" {...register('meeting')}>
+                        {(Object.keys(meetingLabel) as Values['meeting'][]).map((k) => <option key={k} value={k}>{meetingLabel[k]}</option>)}
+                      </select>
+                    </div>
+                    <div className="grid gap-6 sm:grid-cols-2">
+                      <div>
+                        <label htmlFor="preferredDate" className="block text-[1.0625rem] font-medium">Preferred day</label>
+                        <input id="preferredDate" type="date" min={today()} className="field" aria-invalid={!!errors.preferredDate} aria-describedby="e-pdate" {...register('preferredDate')} />
+                        <Err id="e-pdate" msg={errors.preferredDate?.message} />
+                      </div>
+                      <div>
+                        <label htmlFor="preferredTime" className="block text-[1.0625rem] font-medium">Time of day</label>
+                        <select id="preferredTime" className="field" {...register('preferredTime')}>
+                          {(Object.keys(timeLabel) as Values['preferredTime'][]).map((k) => <option key={k} value={k}>{timeLabel[k]}</option>)}
+                        </select>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               )}
 
@@ -235,6 +275,7 @@ export default function Consultation() {
                       ['Details', v.summary, 1],
                       ['Date', v.deadline || 'None given', 1],
                       ['Language', v.language, 1],
+                      ['Meeting', [meetingLabel[v.meeting], v.preferredDate, v.preferredTime !== 'any' ? timeLabel[v.preferredTime] : ''].filter(Boolean).join(', '), 1],
                       ['Name', v.name, 2],
                       ['Contact', [v.phone, v.email].filter(Boolean).join(', ') + ` (prefers ${v.contactMethod})`, 2],
                     ] as [string, string | undefined, number][]).map(([k, val, s]) => (

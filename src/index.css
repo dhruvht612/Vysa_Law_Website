@@ -120,6 +120,15 @@ input,select,textarea,button{font:inherit}
 .prose-vyas li{margin-bottom:.5rem}
 .prose-vyas a{color:var(--color-burgundy);text-decoration:underline;text-underline-offset:3px}
 
+/* print: a checklist's "Print" prints only that list; plain printing drops interface chrome */
+@media print{
+  body.printing *{visibility:hidden}
+  body.printing .print-only,body.printing .print-only *{visibility:visible}
+  body.printing .print-only{position:absolute;left:0;top:0;width:100%}
+  .no-print,header,.skip{display:none!important}
+  .tick{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
   .plate .ln{stroke-dashoffset:0}

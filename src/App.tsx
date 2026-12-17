@@ -12,6 +12,8 @@ import Attorney from './pages/Attorney'
 import Insights from './pages/Insights'
 import Article from './pages/Article'
 import Contact from './pages/Contact'
+import Resources from './pages/Resources'
+import ClosingCosts from './pages/ClosingCosts'
 import Consultation from './pages/Consultation'
 import { Privacy, LegalNotice } from './pages/Legal'
 import NotFound from './pages/NotFound'
@@ -70,6 +72,8 @@ export default function App() {
             <Route path="/attorney/trupti-vyas" element={<Attorney />} />
             <Route path="/insights" element={<Insights />} />
             {articles.map((a) => <Route key={a.slug} path={`/insights/${a.slug}`} element={<Article slug={a.slug} />} />)}
+            <Route path="/resources" element={<Resources />} />
+            <Route path="/resources/closing-costs" element={<ClosingCosts />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/consultation" element={<Consultation />} />
             <Route path="/privacy" element={<Privacy />} />

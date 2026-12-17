@@ -21,6 +21,14 @@ React 19, TypeScript, Vite, Tailwind CSS 4, Motion, React Router, React Hook For
 - **Firm review.** The articles, FAQ answers, "what this covers" lists, privacy policy and legal
   notice are drafts written from general knowledge of Ontario law. Trupti Vyas should read and
   correct them before publication. Nothing here is a testimonial, statistic or award.
+- **Land transfer tax rates.** The estimator at `/resources/closing-costs` uses the Ontario and
+  Toronto rates in `src/lib/closingCosts.ts` (dated April 2024). Confirm them against the official
+  pages linked there before launch and whenever either government changes them, then run
+  `node --experimental-strip-types scripts/check-closing-costs.ts`.
+- **Process guides.** The "How it usually goes" steps in `src/data/areas.ts` are general drafts,
+  like the FAQ answers. Trupti Vyas should review them.
+- **Booking link.** Set `VITE_BOOKING_URL` to the firm's own scheduling page (Cal.com, Calendly,
+  Microsoft Bookings) to offer "Pick a consultation time" after a request. Leave it empty to hide it.
 - **Portrait.** There is no photograph. Add one on the attorney page and the home page when the
   firm has an approved image.
 - **Email routing.** The old site published info@vyaslaw.ca in its footer but linked to

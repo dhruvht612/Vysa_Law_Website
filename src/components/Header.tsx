@@ -10,6 +10,7 @@ import { Arrow } from './ui'
 const links = [
   { to: '/about', label: 'The firm' },
   { to: '/attorney/trupti-vyas', label: 'Trupti Vyas' },
+  { to: '/resources', label: 'Resources' },
   { to: '/insights', label: 'Insights' },
   { to: '/contact', label: 'Contact' },
 ]
@@ -74,7 +75,7 @@ export function Header() {
             <span className="hidden text-[0.8125rem] text-subtle sm:inline">Brampton, Ontario</span>
           </A>
 
-          <nav aria-label="Main" className="hidden items-center gap-8 text-[0.9375rem] lg:flex">
+          <nav aria-label="Main" className="hidden items-center gap-8 whitespace-nowrap text-[0.9375rem] xl:flex">
             <button type="button" aria-expanded={panel} aria-controls="areas-panel" onClick={() => setPanel((v) => !v)} aria-current={inAreas ? 'page' : undefined}
               className={`link-draw flex cursor-pointer items-center gap-1 bg-transparent p-0 text-inherit ${inAreas ? '!bg-[length:100%_1px]' : ''}`}>
               Practice areas <ChevronDown size={16} strokeWidth={1.5} aria-hidden="true" className={`transition-transform duration-300 ${panel ? 'rotate-180' : ''}`} />
@@ -85,15 +86,15 @@ export function Header() {
           </nav>
 
           <div className="flex items-center gap-4">
-            <a href={`tel:${firm.phoneTel}`} className="tnum hidden items-center gap-2 text-[0.9375rem] no-underline xl:flex"><Phone size={16} strokeWidth={1.5} aria-hidden="true" />{firm.phone}</a>
+            <a href={`tel:${firm.phoneTel}`} className="tnum hidden items-center gap-2 text-[0.9375rem] no-underline 2xl:flex"><Phone size={16} strokeWidth={1.5} aria-hidden="true" />{firm.phone}</a>
             <A to="/consultation" className="btn max-sm:!hidden !min-h-11 !px-5">Book a consultation</A>
-            <button type="button" className="flex min-h-11 cursor-pointer items-center gap-2 border border-ink bg-transparent px-3 text-[0.9375rem] sm:px-4 lg:hidden" aria-haspopup="dialog" aria-expanded={mobile} onClick={() => setMobile(true)}>
+            <button type="button" className="flex min-h-11 cursor-pointer items-center gap-2 border border-ink bg-transparent px-3 text-[0.9375rem] sm:px-4 xl:hidden" aria-haspopup="dialog" aria-expanded={mobile} onClick={() => setMobile(true)}>
               <Menu size={18} strokeWidth={1.5} aria-hidden="true" />Menu
             </button>
           </div>
         </div>
 
-        <div id="areas-panel" hidden={!panel} className="absolute inset-x-0 top-full hidden border-b border-hair bg-ivory lg:block" style={{ display: panel ? undefined : 'none' }}>
+        <div id="areas-panel" hidden={!panel} className="absolute inset-x-0 top-full hidden border-b border-hair bg-ivory xl:block" style={{ display: panel ? undefined : 'none' }}>
           <div className="wrap grid grid-cols-3 gap-x-10 py-8">
             {areas.map((a) => (
               <A key={a.id} to={areaPath(a.id)} className="group block border-t border-hair py-5 no-underline transition-colors hover:border-burgundy">
@@ -119,7 +120,7 @@ export function Header() {
           </div>
           <nav aria-label="Mobile" className="wrap flex-1 pb-8 pt-4">
             <ul className="m-0 list-none p-0">
-              {[{ to: '/', label: 'Home' }, { to: '/about', label: 'The firm' }, { to: '/attorney/trupti-vyas', label: 'Trupti Vyas' }, { to: '/insights', label: 'Insights' }, { to: '/contact', label: 'Contact' }].map((l, i) => (
+              {[{ to: '/', label: 'Home' }, { to: '/about', label: 'The firm' }, { to: '/attorney/trupti-vyas', label: 'Trupti Vyas' }, { to: '/resources', label: 'Resources' }, { to: '/insights', label: 'Insights' }, { to: '/contact', label: 'Contact' }].map((l, i) => (
                 <li key={l.to} className="rise border-t border-ivory/25" style={{ ['--d' as string]: i }}>
                   <A to={l.to} className="block py-3 font-serif text-[2.5rem] leading-none no-underline">{l.label}</A>
                 </li>
