@@ -1,6 +1,8 @@
 import type { CSSProperties, ReactNode } from 'react'
 
-export type PlateKind = 'door' | 'house' | 'table' | 'bridge' | 'frame' | 'arch' | 'stair'
+export type PlateKind = 'door' | 'house' | 'table' | 'bridge' | 'frame' | 'arch' | 'stair' | 'court'
+
+const boxes: Partial<Record<PlateKind, string>> = { court: '0 0 1440 420' }
 
 type Vars = CSSProperties & { '--i'?: number }
 const rect = (x: number, y: number, w: number, h: number) => `M${x} ${y}h${w}v${h}h${-w}Z`
@@ -111,13 +113,40 @@ function build(kind: PlateKind): ReactNode[] {
       ln('M440 500H480', 'thin')
       break
     }
+    case 'court': {
+      // Wide elevation of a courthouse: two wings, a columned portico, a pediment with a scales roundel.
+      ln('M0 380H1440')
+      for (const x of [170, 1020]) {
+        ln(rect(x, 204, 250, 176))
+        fl(rect(x - 10, 192, 270, 12))
+        for (let k = 0; k < 3; k++) {
+          const wx = x + 34 + k * 77
+          lt(rect(wx, 240, 36, 96)); ln(rect(wx, 240, 36, 96), 'thin'); ln(`M${wx + 18} 240V336`, 'thin')
+        }
+      }
+      fl('M420 380V364H440V348H460V332H980V348H1000V364H1020V380Z')
+      lt(rect(700, 230, 40, 102)); ln(rect(700, 230, 40, 102), 'thin')
+      for (let k = 0; k < 8; k++) {
+        const x = 463 + k * 70
+        ln(rect(x, 160, 24, 162))
+        ln(rect(x - 5, 150, 34, 10), 'thin'); ln(rect(x - 5, 322, 34, 10), 'thin')
+        ln(`M${x + 8} 166V316M${x + 16} 166V316`, 'thin')
+      }
+      fl(rect(450, 118, 540, 32)); ln('M450 134H990', 'thin')
+      fl('M436 118L720 30L1004 118Z' + 'M484 110L720 46L956 110Z', true)
+      lt('M484 110L720 46L956 110Z')
+      ln(circle(720, 84, 24), 'thin')
+      ln('M720 70V96M713 96H727M706 78H734M706 78L701 88M706 78L711 88M734 78L729 88M734 78L739 88M699 88H713M727 88H741', 'thin')
+      ln('M160 404H1280', 'thin'); tick(160, 404); tick(1280, 404)
+      break
+    }
   }
   return out
 }
 
 export function Plate({ kind, className = '', ink = false }: { kind: PlateKind; className?: string; ink?: boolean }) {
   return (
-    <svg className={`plate ${ink ? 'ink' : ''} ${className}`} viewBox="0 0 480 560" aria-hidden="true" focusable="false">
+    <svg className={`plate ${ink ? 'ink' : ''} ${className}`} viewBox={boxes[kind] ?? '0 0 480 560'} aria-hidden="true" focusable="false">
       {build(kind)}
     </svg>
   )
