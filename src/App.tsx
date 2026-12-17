@@ -1,0 +1,84 @@
+import { useEffect, useRef } from 'react'
+import { Navigate, Route, Routes, useLocation } from 'react-router'
+import { Header } from './components/Header'
+import { Footer } from './components/Footer'
+import { areas } from './data/areas'
+import { articles } from './data/articles'
+import Home from './pages/Home'
+import About from './pages/About'
+import PracticeAreas from './pages/PracticeAreas'
+import AreaPage from './pages/AreaPage'
+import Attorney from './pages/Attorney'
+import Insights from './pages/Insights'
+import Article from './pages/Article'
+import Contact from './pages/Contact'
+import Consultation from './pages/Consultation'
+import { Privacy, LegalNotice } from './pages/Legal'
+import NotFound from './pages/NotFound'
+import Overview from './admin/Overview'
+import Enquiries from './admin/Enquiries'
+import Articles from './admin/Articles'
+import Analytics from './admin/Analytics'
+import SiteEditor from './admin/SiteEditor'
+import AdminSettings from './admin/Settings'
+import { ROUTER_MODE } from './lib/router'
+
+function RouteEffects({ mainRef }: { mainRef: React.RefObject<HTMLElement | null> }) {
+  const { pathname } = useLocation()
+  const first = useRef(true)
+  useEffect(() => {
+    window.scrollTo(0, 0)
+    if (first.current) { first.current = false; return }
+    mainRef.current?.focus({ preventScroll: true })
+  }, [pathname, mainRef])
+  return null
+}
+
+export default function App() {
+  const { pathname } = useLocation()
+  const mainRef = useRef<HTMLElement>(null)
+  if (pathname.startsWith('/admin')) {
+    return (
+      <>
+        <RouteEffects mainRef={mainRef} />
+        <main id="main" ref={mainRef} tabIndex={-1} className="outline-none">
+          <Routes>
+            <Route path="/admin" element={<Overview />} />
+            <Route path="/admin/enquiries" element={<Enquiries />} />
+            <Route path="/admin/analytics" element={<Analytics />} />
+            <Route path="/admin/site" element={<SiteEditor />} />
+            <Route path="/admin/articles" element={<Articles />} />
+            <Route path="/admin/settings" element={<AdminSettings />} />
+            <Route path="*" element={<Navigate to="/admin" replace />} />
+          </Routes>
+        </main>
+      </>
+    )
+  }
+  return (
+    <>
+      <a href="#main" className="skip" onClick={(e) => { e.preventDefault(); mainRef.current?.focus() }}>Skip to content</a>
+      <RouteEffects mainRef={mainRef} />
+      <Header />
+      <main id="main" ref={mainRef} tabIndex={-1}>
+        <div key={pathname} className="page-in">
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/practice-areas" element={<PracticeAreas />} />
+            {areas.map((a) => <Route key={a.id} path={`/practice-areas/${a.id}`} element={<AreaPage id={a.id} />} />)}
+            <Route path="/attorney/trupti-vyas" element={<Attorney />} />
+            <Route path="/insights" element={<Insights />} />
+            {articles.map((a) => <Route key={a.slug} path={`/insights/${a.slug}`} element={<Article slug={a.slug} />} />)}
+            <Route path="/contact" element={<Contact />} />
+            <Route path="/consultation" element={<Consultation />} />
+            <Route path="/privacy" element={<Privacy />} />
+            <Route path="/legal-notice" element={<LegalNotice />} />
+            <Route path="*" element={ROUTER_MODE === 'hash' ? <Navigate to="/" replace /> : <NotFound />} />
+          </Routes>
+        </div>
+      </main>
+      <Footer />
+    </>
+  )
+}

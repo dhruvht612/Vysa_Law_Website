@@ -1,0 +1,22 @@
+# Redirects from the previous site to the new routes. Netlify and Cloudflare Pages format.
+/about-us /about 301
+/about-us/ /about 301
+/contact-us /contact 301
+/contact-us/ /contact 301
+/service/real-estate-law /practice-areas/real-estate-law 301
+/service/real-estate-law/ /practice-areas/real-estate-law 301
+/service/family-law /practice-areas/family-law 301
+/service/family-law/ /practice-areas/family-law 301
+/service/civil-litigation /practice-areas/civil-litigation 301
+/service/civil-litigation/ /practice-areas/civil-litigation 301
+/service/business-law /practice-areas/business-law 301
+/service/business-law/ /practice-areas/business-law 301
+/service/wills-estates /practice-areas/wills-and-estates 301
+/service/wills-estates/ /practice-areas/wills-and-estates 301
+/service/wills-estate /practice-areas/wills-and-estates 301
+/service/wills-estate/ /practice-areas/wills-and-estates 301
+/service/immigration-law /practice-areas/immigration-law 301
+/service/immigration-law/ /practice-areas/immigration-law 301
+/service /practice-areas 301
+/category/* /insights 301
+/* /index.html 200

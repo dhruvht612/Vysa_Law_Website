@@ -1,0 +1,110 @@
+{
+  "redirects": [
+    {
+      "source": "/about-us",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/about-us/",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/contact-us",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/contact-us/",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/service/real-estate-law",
+      "destination": "/practice-areas/real-estate-law",
+      "permanent": true
+    },
+    {
+      "source": "/service/real-estate-law/",
+      "destination": "/practice-areas/real-estate-law",
+      "permanent": true
+    },
+    {
+      "source": "/service/family-law",
+      "destination": "/practice-areas/family-law",
+      "permanent": true
+    },
+    {
+      "source": "/service/family-law/",
+      "destination": "/practice-areas/family-law",
+      "permanent": true
+    },
+    {
+      "source": "/service/civil-litigation",
+      "destination": "/practice-areas/civil-litigation",
+      "permanent": true
+    },
+    {
+      "source": "/service/civil-litigation/",
+      "destination": "/practice-areas/civil-litigation",
+      "permanent": true
+    },
+    {
+      "source": "/service/business-law",
+      "destination": "/practice-areas/business-law",
+      "permanent": true
+    },
+    {
+      "source": "/service/business-law/",
+      "destination": "/practice-areas/business-law",
+      "permanent": true
+    },
+    {
+      "source": "/service/wills-estates",
+      "destination": "/practice-areas/wills-and-estates",
+      "permanent": true
+    },
+    {
+      "source": "/service/wills-estates/",
+      "destination": "/practice-areas/wills-and-estates",
+      "permanent": true
+    },
+    {
+      "source": "/service/wills-estate",
+      "destination": "/practice-areas/wills-and-estates",
+      "permanent": true
+    },
+    {
+      "source": "/service/wills-estate/",
+      "destination": "/practice-areas/wills-and-estates",
+      "permanent": true
+    },
+    {
+      "source": "/service/immigration-law",
+      "destination": "/practice-areas/immigration-law",
+      "permanent": true
+    },
+    {
+      "source": "/service/immigration-law/",
+      "destination": "/practice-areas/immigration-law",
+      "permanent": true
+    },
+    {
+      "source": "/service",
+      "destination": "/practice-areas",
+      "permanent": true
+    },
+    {
+      "source": "/category/:path*",
+      "destination": "/insights",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/((?!assets/|robots.txt|sitemap.xml|.*\\..*).*)",
+      "destination": "/index.html"
+    }
+  ]
+}
