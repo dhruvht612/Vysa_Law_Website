@@ -23,6 +23,7 @@ export function Header() {
   const lastY = useRef(0)
   const panelRef = useRef<HTMLDivElement>(null)
   const closeRef = useRef<HTMLButtonElement>(null)
+  const triggerRef = useRef<HTMLButtonElement>(null)
   const overlayRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => { setPanel(false); setMobile(false) }, [pathname])
@@ -40,7 +41,7 @@ export function Header() {
 
   useEffect(() => {
     if (!panel) return
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setPanel(false) }
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { setPanel(false); triggerRef.current?.focus() } }
     const onDown = (e: MouseEvent) => { if (!panelRef.current?.contains(e.target as Node)) setPanel(false) }
     document.addEventListener('keydown', onKey); document.addEventListener('mousedown', onDown)
     return () => { document.removeEventListener('keydown', onKey); document.removeEventListener('mousedown', onDown) }
@@ -76,7 +77,7 @@ export function Header() {
           </A>
 
           <nav aria-label="Main" className="hidden items-center gap-8 whitespace-nowrap text-[0.9375rem] xl:flex">
-            <button type="button" aria-expanded={panel} aria-controls="areas-panel" onClick={() => setPanel((v) => !v)} aria-current={inAreas ? 'page' : undefined}
+            <button ref={triggerRef} type="button" aria-expanded={panel} aria-controls="areas-panel" onClick={() => setPanel((v) => !v)} aria-current={inAreas ? 'page' : undefined}
               className={`link-draw flex cursor-pointer items-center gap-1 bg-transparent p-0 text-inherit ${inAreas ? '!bg-[length:100%_1px]' : ''}`}>
               Practice areas <ChevronDown size={16} strokeWidth={1.5} aria-hidden="true" className={`transition-transform duration-300 ${panel ? 'rotate-180' : ''}`} />
             </button>
@@ -94,17 +95,38 @@ export function Header() {
           </div>
         </div>
 
+        {/* Mega panel after Watermelon navigation-7: an introduction, the six areas, and one featured tool. */}
         <div id="areas-panel" hidden={!panel} className="absolute inset-x-0 top-full hidden border-b border-hair bg-ivory xl:block" style={{ display: panel ? undefined : 'none' }}>
-          <div className="wrap grid grid-cols-3 gap-x-10 py-8">
-            {areas.map((a) => (
-              <A key={a.id} to={areaPath(a.id)} className="group block border-t border-hair py-5 no-underline transition-colors hover:border-burgundy">
-                <span className="flex items-center justify-between font-serif text-[1.75rem] leading-tight">{a.name}<Arrow className="-translate-x-2 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100" /></span>
-                <span className="mt-1 block max-w-[34ch] text-[0.9375rem] text-subtle">{a.short}</span>
+          <div className="wrap drop grid grid-cols-12 gap-x-10 py-10">
+            <div className="col-span-3 flex flex-col">
+              <p className="m-0 text-[0.875rem] text-subtle">Practice areas</p>
+              <p className="m-0 mt-3 font-serif text-[2rem] leading-[1.05] tracking-[-0.01em]">Six areas of law, one office.</p>
+              <p className="mb-0 mt-3 max-w-[30ch] text-[0.9375rem] text-subtle">If your matter spans more than one, say so when you call.</p>
+              <div className="mt-auto grid gap-3 pt-8">
+                <A to="/consultation" className="btn !min-h-11 justify-between !px-5">Book a consultation <Arrow /></A>
+                <a href={`tel:${firm.phoneTel}`} className="tnum link-draw self-start text-[0.9375rem] no-underline">Or call {firm.phone}</a>
+              </div>
+            </div>
+            <ul className="col-span-6 m-0 grid list-none grid-cols-2 content-start gap-x-8 border-l border-hair p-0 pl-10">
+              {areas.map((a) => (
+                <li key={a.id}>
+                  <A to={areaPath(a.id)} aria-current={cur(areaPath(a.id))} className="group block border-t border-hair py-4 no-underline transition-colors duration-300 hover:border-burgundy aria-[current=page]:border-burgundy">
+                    <span className="flex items-center justify-between gap-4 font-serif text-[1.5rem] leading-tight">{a.name}<Arrow className="flex-none -translate-x-2 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100" /></span>
+                    <span className="mt-1 block text-[0.875rem] text-subtle">{a.short}</span>
+                  </A>
+                </li>
+              ))}
+            </ul>
+            <div className="col-span-3 flex flex-col border-l border-hair pl-10">
+              <p className="m-0 text-[0.875rem] text-subtle">Tools and guides</p>
+              <A to="/resources/closing-costs" className="group mt-4 block border border-ink p-5 no-underline transition-colors duration-300 hover:border-burgundy hover:bg-burgundy hover:text-ivory focus-visible:border-burgundy focus-visible:bg-burgundy focus-visible:text-ivory">
+                <span className="block text-[0.8125rem] opacity-75">Real estate · Tool</span>
+                <span className="mt-2 block font-serif text-[1.5rem] leading-tight">Land transfer tax and closing costs</span>
+                <span className="mt-5 flex items-center gap-2 text-[0.9375rem]">Work it out <Arrow className="transition-transform duration-300 group-hover:translate-x-1" /></span>
               </A>
-            ))}
-            <div className="col-span-3 flex items-center justify-between border-t border-hair pt-5 text-[0.9375rem]">
-              <A to="/practice-areas" className="link no-underline">All practice areas</A>
-              <span className="text-subtle">{firm.hours.weekdays}. {firm.hours.weekend}.</span>
+              <A to="/resources" className="link mt-6 self-start text-[0.9375rem] no-underline">Checklists, guides and answers</A>
+              <A to="/practice-areas" className="link mt-3 self-start text-[0.9375rem] no-underline">All practice areas</A>
+              <p className="mb-0 mt-auto pt-6 text-[0.875rem] text-subtle">{firm.hours.weekdays}. {firm.hours.weekend}.</p>
             </div>
           </div>
         </div>

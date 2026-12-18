@@ -7,7 +7,8 @@ import { articles, readMinutes } from '../data/articles'
 import { areaPath, insightPath, routes } from '../data/routes'
 import { Plate } from '../components/Plate'
 import { Arrow, Reveal } from '../components/ui'
-import { Languages } from '../components/blocks'
+import { CtaBand, Languages } from '../components/blocks'
+import { Testimonials } from '../components/Testimonials'
 import { SlotImage } from '../components/SlotImage'
 import { parseEm, textFields, useSlot, useText } from '../lib/siteContent'
 
@@ -30,7 +31,10 @@ export default function Home() {
       <section aria-labelledby="home-h" className="flex min-h-[calc(100svh-4.5rem)] flex-col">
         <div className="wrap grid flex-1 gap-10 py-10 md:grid-cols-12 md:gap-12 md:py-14">
           <div className="flex flex-col justify-center md:col-span-7">
-            <h1 id="home-h" className="display rise m-0 text-[clamp(3rem,7.4vw,6rem)]" style={{ ['--d' as string]: 0 }}>
+            <p className="rise m-0 mb-7 flex items-center gap-3 text-[0.9375rem] text-subtle" style={{ ['--d' as string]: 0 }}>
+              <span aria-hidden="true" className="h-px w-10 flex-none bg-burgundy" />{firm.attorney.licence}
+            </p>
+            <h1 id="home-h" className="display rise m-0 text-[clamp(3rem,7.4vw,6rem)]" style={{ ['--d' as string]: 1 }}>
               {parseEm(headline).map((p, i) => typeof p === 'string' ? p : <em key={i}>{p.em}</em>)}
             </h1>
             <p className="lede rise mb-0 mt-8" style={{ ['--d' as string]: 2 }}>
@@ -43,9 +47,9 @@ export default function Home() {
           </div>
           <div className="md:col-span-5">
             {hero ? (
-              <div className="h-full min-h-[26rem] overflow-hidden bg-burgundy"><SlotImage id="hero" eager className="h-full min-h-[26rem]" /></div>
+              <div className="curtain h-full min-h-[26rem] overflow-hidden bg-burgundy"><SlotImage id="hero" eager className="h-full min-h-[26rem]" /></div>
             ) : (
-              <div className="on-dark flex h-full min-h-[26rem] items-center justify-center bg-burgundy p-8 text-ivory md:p-12">
+              <div className="curtain on-dark flex h-full min-h-[26rem] items-center justify-center bg-burgundy p-8 text-ivory md:p-12">
                 <Plate kind="door" className="max-h-[34rem] w-auto max-w-full" />
               </div>
             )}
@@ -113,6 +117,8 @@ export default function Home() {
         </div>
       </section>
 
+      <Testimonials />
+
       {/* Insights */}
       <section aria-labelledby="ins-h">
         <div className="wrap grid gap-10 py-20 md:grid-cols-12 md:py-28">
@@ -133,19 +139,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Close */}
-      <section aria-labelledby="close-h" className="on-dark bg-ink text-ivory">
-        <div className="wrap py-20 md:py-28">
-          <h2 id="close-h" className="display m-0 max-w-[14ch] text-[clamp(2.75rem,6vw,5rem)]">Tell us what is going on.</h2>
-          <div className="mt-12 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-            <a href={`tel:${firm.phoneTel}`} className="tnum link-draw font-serif text-[clamp(3rem,8.4vw,6rem)] leading-none no-underline">{firm.phone}</a>
-            <div className="flex flex-col gap-4 md:items-end">
-              <p className="m-0 text-ivory/80 md:text-right">{firm.hours.weekdays}.<br />{firm.hours.weekend}.</p>
-              <A to="/consultation" className="btn btn-light">Book a consultation <Arrow /></A>
-            </div>
-          </div>
-        </div>
-      </section>
+      <CtaBand heading={<>Tell us what is <em>going on.</em></>} sub="Describe it in a few sentences. The firm will tell you whether it can help and what to bring." />
     </>
   )
 }

@@ -2,6 +2,7 @@ import { Suspense, lazy, useEffect, useRef } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router'
 import { Header } from './components/Header'
 import { Footer } from './components/Footer'
+import { Announcement } from './components/Announcement'
 import { areas } from './data/areas'
 import { articles } from './data/articles'
 import Home from './pages/Home'
@@ -66,6 +67,7 @@ export default function App() {
     <>
       <a href="#main" className="skip" onClick={(e) => { e.preventDefault(); mainRef.current?.focus() }}>Skip to content</a>
       <RouteEffects mainRef={mainRef} />
+      <Announcement />
       <Header />
       <main id="main" ref={mainRef} tabIndex={-1}>
         <div key={pathname} className="page-in">

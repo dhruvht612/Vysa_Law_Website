@@ -110,6 +110,16 @@ input,select,textarea,button{font:inherit}
 @keyframes pagein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .rise{animation:rise .9s var(--ease-out) both;animation-delay:calc(var(--d,0)*90ms + 80ms)}
 @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+/* Hero drawing: drawn up from the bottom edge like a sheet being uncovered. */
+.curtain{animation:curtain 1.2s var(--ease-out) both;animation-delay:.25s}
+@keyframes curtain{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+/* Menus that open below the header. */
+.drop{animation:drop .4s var(--ease-out) both}
+@keyframes drop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+/* Horizontal rows that scroll by snapping (testimonials). */
+.snap-row{scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.snap-row::-webkit-scrollbar{display:none}
+.snap-row>*{scroll-snap-align:start}
 
 .skip{position:absolute;left:-9999px;top:.5rem;z-index:100;background:var(--color-burgundy);color:var(--color-ivory);padding:.75rem 1rem;border-radius:2px}
 .skip:focus{left:.5rem}

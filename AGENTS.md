@@ -21,9 +21,9 @@ There are no tests and no linter. `npm run build` is the check: it must pass wit
 
 ## Layout
 
-- `src/data/`: all content and facts. `firm.ts` (verified firm facts), `areas.ts` (six practice areas), `articles.ts` (Insights), `routes.ts` (every route: path, title, description, hash id).
+- `src/data/`: all content and facts. `firm.ts` (verified firm facts), `areas.ts` (six practice areas), `articles.ts` (Insights), `routes.ts` (every route: path, title, description, hash id), `consultation.ts` (form choice labels shared with the staff area), `announcement.ts` (the notice strip; `null` hides it) and `testimonials.ts` (empty, so the home section is hidden; read its rules before adding one).
 - `src/pages/`: one component per public page. `src/admin/`: the demo staff area under `/admin`.
-- `src/components/`: `Header`, `Footer`, `Plate` (the SVG line drawings), `blocks.tsx` and `ui.tsx` (shared blocks: `Reveal`, `Accordion`, `Checklist`, `PageHead`, `SplitSection`, `CtaBand`, `Arrow`).
+- `src/components/`: `Header` (with the practice-areas mega panel), `Footer`, `Announcement`, `Testimonials`, `Plate` (the SVG line drawings), `blocks.tsx` and `ui.tsx` (shared blocks: `Reveal`, `Accordion`, `Checklist`, `PageHead`, `SplitSection`, `CtaBand`, `Arrow`).
 - `src/lib/`: `router.tsx` (browser/hash router and the `A` link), `seo.tsx`, `siteContent.ts` (staff-editable text and images in localStorage), `analytics.ts` (optional Plausible).
 - `src/index.css`: design tokens in `@theme` and the shared classes (`.wrap`, `.btn*`, `.link-draw`, `.plate`, `.field`, ...).
 
@@ -42,6 +42,7 @@ There are no tests and no linter. `npm run build` is the check: it must pass wit
 - Use the tokens (`ivory`, `ink`, `burgundy`, `poche`, `stone`, `hair`, `subtle`, `muted`) and existing classes before writing new CSS. No gradients, cards, photos-as-decoration, gavels or gold.
 - Small secondary text uses `text-subtle`; `text-muted` is for large text only (contrast).
 - Illustrations are new `PlateKind` cases in `Plate.tsx` built with the `ln`/`fl`/`lt` helpers, not image files.
+- Watermelon/shadcn blocks are references only: there is no `components.json`, and `npx shadcn add` would add radix, embla or react-icons and overwrite `index.css`. Read the source through the Watermelon MCP and rebuild the pattern with the existing classes (as was done for navigation-7, hero-32, announcement-4, testimonials-1 and cta-4).
 - Motion: entrances go through `Reveal` (it respects reduced motion). Anything new must still look right with `prefers-reduced-motion`.
 
 **Accessibility (WCAG 2.2 AA)**

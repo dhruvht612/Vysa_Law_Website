@@ -29,6 +29,10 @@ React 19, TypeScript, Vite, Tailwind CSS 4, Motion, React Router, React Hook For
   like the FAQ answers. Trupti Vyas should review them.
 - **Booking link.** Set `VITE_BOOKING_URL` to the firm's own scheduling page (Cal.com, Calendly,
   Microsoft Bookings) to offer "Pick a consultation time" after a request. Leave it empty to hide it.
+- **Announcement strip.** Set `announcement` in `src/data/announcement.ts` for real notices only (holiday hours,
+  a closure). Each notice needs a new `id`; it can expire with `until`. It is `null`, so nothing shows.
+- **Testimonials.** `src/data/testimonials.ts` is empty, so the home page section is hidden. Add only a client's own
+  words with written consent (the `consentOn` date) and the firm's approval. Never write or paraphrase one.
 - **Portrait.** There is no photograph. Add one on the attorney page and the home page when the
   firm has an approved image.
 - **Email routing.** The old site published info@vyaslaw.ca in its footer but linked to
