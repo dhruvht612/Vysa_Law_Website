@@ -10,9 +10,9 @@ import { routes } from '../data/routes'
 import { Arrow } from '../components/ui'
 import { Check } from 'lucide-react'
 import { track } from '../lib/analytics'
+import { meetingLabel, timeLabel, today } from '../data/consultation'
 
 const areaIds = [...areas.map((a) => a.id), 'not-sure'] as unknown as [string, ...string[]]
-const today = () => new Date().toLocaleDateString('en-CA') // YYYY-MM-DD in the visitor's time zone
 const schema = z.object({
   area: z.enum(areaIds, { message: 'Choose the closest match, or Not sure.' }),
   urgency: z.enum(['deadline', 'month', 'none'], { message: 'Choose one.' }),
@@ -32,8 +32,6 @@ const schema = z.object({
 type Values = z.infer<typeof schema>
 
 const urgencyLabel: Record<Values['urgency'], string> = { deadline: 'There is a date in the next two weeks', month: 'Within the next month', none: 'No fixed date' }
-const meetingLabel: Record<Values['meeting'], string> = { any: 'No preference', office: 'In person at the Brampton office', phone: 'By phone', video: 'By video call' }
-const timeLabel: Record<Values['preferredTime'], string> = { any: 'Any time', morning: 'Morning', afternoon: 'Afternoon' }
 const steps: { title: string; fields: FieldPath<Values>[] }[] = [
   { title: 'The matter', fields: ['area', 'urgency'] },
   { title: 'The details', fields: ['summary', 'deadline', 'language', 'meeting', 'preferredDate', 'preferredTime'] },
@@ -54,7 +52,7 @@ export default function Consultation() {
   const r = routes.find((x) => x.id === 'consultation')!
   const [step, setStep] = useState(0)
   const [done, setDone] = useState<null | 'sent' | 'prepared'>(null)
-  const [failed, setFailed] = useState(false)
+  const [failed, setFailed] = useState<'' | 'network' | 'check'>('')
   const [copied, setCopied] = useState('')
   const headingRef = useRef<HTMLHeadingElement>(null)
   const startedAt = useRef(Date.now())
@@ -102,15 +100,16 @@ export default function Consultation() {
   ].map((block) => block.filter(Boolean).join('\n')).join('\n\n')
 
   const onSubmit = handleSubmit(async (v) => {
-    if (v.website || Date.now() - startedAt.current < MIN_FILL_MS) { setDone('sent'); return } // honeypot or bot-speed: quietly stop
+    // Honeypot or bot speed: do not send. A person caught by mistake still gets the message to copy, never a false "sent".
+    if (v.website || Date.now() - startedAt.current < MIN_FILL_MS) { setFailed('check'); setDone('prepared'); return }
     if (!ENDPOINT) { track('Consultation prepared'); setDone('prepared'); return }
     try {
       const { website: _w, ...payload } = v; void _w
-      const res = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+      const res = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) })
       if (!res.ok) throw new Error(String(res.status))
       track('Consultation sent')
       setDone('sent')
-    } catch { setFailed(true); setDone('prepared') }
+    } catch { setFailed('network'); setDone('prepared') }
   })
 
   const v = watch()
@@ -138,7 +137,7 @@ export default function Consultation() {
                 <p className="mt-4 max-w-[52ch]">The firm will reply during office hours: {firm.hours.weekdays}. If it is urgent, call <a href={`tel:${firm.phoneTel}`} className="tnum link">{firm.phone}</a>.</p>
               ) : (
                 <>
-                  <p className="mt-4 max-w-[56ch]">{failed ? 'The connection failed. ' : 'This preview does not send messages. '}Copy the text below into an email to <strong>{firm.email}</strong>, or read it out when you call <span className="tnum">{firm.phone}</span>.</p>
+                  <p className="mt-4 max-w-[56ch]">{failed === 'network' ? 'The connection failed. ' : failed === 'check' ? 'It was not sent automatically. ' : 'This preview does not send messages. '}Copy the text below into an email to <strong>{firm.email}</strong>, or read it out when you call <span className="tnum">{firm.phone}</span>.</p>
                   <label htmlFor="prepared" className="sr-only">Prepared message</label>
                   <textarea id="prepared" readOnly value={text} rows={14} className="field mt-6 border border-ink p-4 font-[inherit] text-[1rem] leading-relaxed" />
                   <div className="mt-5 flex flex-wrap items-center gap-4">

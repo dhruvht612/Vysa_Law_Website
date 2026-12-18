@@ -43,8 +43,11 @@ React 19, TypeScript, Vite, Tailwind CSS 4, Motion, React Router, React Hook For
 
 ## Staff area (demo)
 
-`/admin` is a staff area: overview, enquiries table with bulk actions and a detail panel, article
-editor and settings. It runs on **sample data** in the browser, and the sign-in screen is a demo
+`/admin` is a staff area: overview (new, follow-ups due, requests waiting for a time, recent activity), enquiries
+(status, area and text filters, bulk actions with a confirm step, a detail panel with follow-up date, consultation
+time, internal notes and a history of every change), appointments (waiting, upcoming, past, plus the booking page
+from `VITE_BOOKING_URL`), article editor and settings. Statuses: New, Contacted, Consultation scheduled, In progress,
+Closed. The staff area is loaded as its own chunk, so public visitors never download it. It runs on **sample data** in the browser, and the sign-in screen is a demo
 entry, not security. Before it holds real client information it needs a server: real
 authentication, a database for enquiries and the enquiry endpoint above. `src/admin/store.ts` is
 the single place to swap for API calls. The admin routes are `noindex` and disallowed in `robots.txt`.

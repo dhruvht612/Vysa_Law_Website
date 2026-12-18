@@ -17,6 +17,7 @@ const base: RouteDef[] = [
   { id: 'legal-notice', path: '/legal-notice', hash: 'legal-notice', title: 'Legal notice and disclaimers | Vyas Law', description: 'This website gives general information, not legal advice. Read the notice about lawyer-client relationships and confidentiality.' },
   { id: 'admin', path: '/admin', hash: 'admin', title: 'Staff area | Vyas Law', description: 'Staff area.', noindex: true },
   { id: 'admin-enquiries', path: '/admin/enquiries', hash: 'admin-enquiries', title: 'Enquiries | Vyas Law staff', description: 'Staff area.', noindex: true },
+  { id: 'admin-appointments', path: '/admin/appointments', hash: 'admin-appointments', title: 'Appointments | Vyas Law staff', description: 'Staff area.', noindex: true },
   { id: 'admin-analytics', path: '/admin/analytics', hash: 'admin-analytics', title: 'Analytics | Vyas Law staff', description: 'Staff area.', noindex: true },
   { id: 'admin-site', path: '/admin/site', hash: 'admin-site', title: 'Site editor | Vyas Law staff', description: 'Staff area.', noindex: true },
   { id: 'admin-articles', path: '/admin/articles', hash: 'admin-articles', title: 'Articles | Vyas Law staff', description: 'Staff area.', noindex: true },

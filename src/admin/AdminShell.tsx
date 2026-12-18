@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { useLocation } from 'react-router'
-import { BarChart3, ImagePlus, Inbox, LayoutDashboard, FileText, Settings as Cog, LogOut, ArrowUpRight } from 'lucide-react'
+import { BarChart3, CalendarClock, ImagePlus, Inbox, LayoutDashboard, FileText, Settings as Cog, LogOut, ArrowUpRight } from 'lucide-react'
 import { A } from '../lib/router'
 import { Seo } from '../lib/seo'
 import { setEntered, useEntered, useAdmin } from './store'
@@ -9,6 +9,7 @@ import { Notice } from './ui'
 const nav = [
   { to: '/admin', label: 'Overview', icon: LayoutDashboard },
   { to: '/admin/enquiries', label: 'Enquiries', icon: Inbox },
+  { to: '/admin/appointments', label: 'Appointments', icon: CalendarClock },
   { to: '/admin/analytics', label: 'Analytics', icon: BarChart3 },
   { to: '/admin/site', label: 'Site editor', icon: ImagePlus },
   { to: '/admin/articles', label: 'Articles', icon: FileText },

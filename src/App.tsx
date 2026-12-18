@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { Suspense, lazy, useEffect, useRef } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router'
 import { Header } from './components/Header'
 import { Footer } from './components/Footer'
@@ -17,12 +17,14 @@ import ClosingCosts from './pages/ClosingCosts'
 import Consultation from './pages/Consultation'
 import { Privacy, LegalNotice } from './pages/Legal'
 import NotFound from './pages/NotFound'
-import Overview from './admin/Overview'
-import Enquiries from './admin/Enquiries'
-import Articles from './admin/Articles'
-import Analytics from './admin/Analytics'
-import SiteEditor from './admin/SiteEditor'
-import AdminSettings from './admin/Settings'
+// The staff area is loaded only when someone opens /admin, so visitors never download it.
+const Overview = lazy(() => import('./admin/Overview'))
+const Enquiries = lazy(() => import('./admin/Enquiries'))
+const Appointments = lazy(() => import('./admin/Appointments'))
+const Articles = lazy(() => import('./admin/Articles'))
+const Analytics = lazy(() => import('./admin/Analytics'))
+const SiteEditor = lazy(() => import('./admin/SiteEditor'))
+const AdminSettings = lazy(() => import('./admin/Settings'))
 import { ROUTER_MODE } from './lib/router'
 
 function RouteEffects({ mainRef }: { mainRef: React.RefObject<HTMLElement | null> }) {
@@ -44,15 +46,18 @@ export default function App() {
       <>
         <RouteEffects mainRef={mainRef} />
         <main id="main" ref={mainRef} tabIndex={-1} className="outline-none">
+          <Suspense fallback={<p role="status" className="p-10 text-subtle">Loading the staff area…</p>}>
           <Routes>
             <Route path="/admin" element={<Overview />} />
             <Route path="/admin/enquiries" element={<Enquiries />} />
+            <Route path="/admin/appointments" element={<Appointments />} />
             <Route path="/admin/analytics" element={<Analytics />} />
             <Route path="/admin/site" element={<SiteEditor />} />
             <Route path="/admin/articles" element={<Articles />} />
             <Route path="/admin/settings" element={<AdminSettings />} />
             <Route path="*" element={<Navigate to="/admin" replace />} />
           </Routes>
+          </Suspense>
         </main>
       </>
     )
