@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react'
 import { A } from '../lib/router'
-import { firm } from '../data/firm'
-import { Arrow } from './ui'
+import { ConsultationCta } from './ui/cta-4'
 
 export function PageHead({ title, children, crumbs }: { title: ReactNode; children?: ReactNode; crumbs?: { to?: string; label: string }[] }) {
   return (
@@ -40,22 +39,9 @@ export function SplitSection({ title, children, tone = 'ivory', id }: { title: R
   )
 }
 
+/** The closing band on every public page: Watermelon cta-4 (src/components/ui/cta-4.tsx). */
 export function CtaBand({ heading, sub }: { heading: ReactNode; sub?: string }) {
-  return (
-    <section className="on-dark bg-burgundy text-ivory" aria-label="Contact">
-      <div className="wrap grid gap-10 py-16 md:grid-cols-12 md:items-end md:py-24">
-        <div className="md:col-span-7">
-          <h2 className="display m-0 text-[clamp(2.5rem,5.4vw,4.75rem)]">{heading}</h2>
-          {sub && <p className="mt-6 max-w-[44ch] text-ivory/85">{sub}</p>}
-        </div>
-        <div className="flex flex-col gap-4 md:col-span-5 md:items-end">
-          <a href={`tel:${firm.phoneTel}`} className="tnum font-serif text-[clamp(2.5rem,5vw,4rem)] leading-none no-underline link-draw">{firm.phone}</a>
-          <p className="m-0 text-ivory/80 md:text-right">{firm.hours.weekdays}.<br />{firm.hours.weekend}.</p>
-          <A to="/consultation" className="btn btn-light mt-2">Book a consultation <Arrow /></A>
-        </div>
-      </div>
-    </section>
-  )
+  return <ConsultationCta title={heading} subtitle={sub} />
 }
 
 export function Facts({ rows }: { rows: [string, ReactNode][] }) {

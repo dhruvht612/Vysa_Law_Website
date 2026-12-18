@@ -1,23 +1,15 @@
 import type { ReactNode } from 'react'
-import { statusLabel, type Status } from './store'
+import { statusLabel, type Activity, type Status } from './store'
 
 const tone: Record<Status, string> = {
   new: 'bg-burgundy text-ivory border-burgundy',
   contacted: 'bg-transparent text-ink border-ink',
-  booked: 'bg-ink text-ivory border-ink',
+  scheduled: 'bg-ink text-ivory border-ink',
+  in_progress: 'bg-stone text-ink border-ink',
   closed: 'bg-transparent text-subtle border-hair',
 }
 export function StatusBadge({ status }: { status: Status }) {
   return <span className={`inline-block whitespace-nowrap border px-2 py-0.5 text-[0.8125rem] leading-5 ${tone[status]}`}>{statusLabel[status]}</span>
-}
-
-export function PageTitle({ title, children }: { title: string; children?: ReactNode }) {
-  return (
-    <div className="flex flex-wrap items-end justify-between gap-4 pb-6">
-      <h1 className="display m-0 text-[clamp(2rem,3.4vw,2.75rem)]">{title}</h1>
-      {children}
-    </div>
-  )
 }
 
 /** One ruled row of figures, not a grid of boxes. */
@@ -41,9 +33,25 @@ export function Notice({ children }: { children: ReactNode }) {
 
 export const fmtDate = (iso: string) =>
   new Date(iso).toLocaleString('en-CA', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })
+/** "YYYY-MM-DD" -> "Thu, Dec 18", read as a local date (not UTC midnight). */
+export const fmtDay = (ymd: string) =>
+  new Date(`${ymd}T12:00`).toLocaleDateString('en-CA', { weekday: 'short', month: 'short', day: 'numeric' })
+/** Local "YYYY-MM-DDTHH:mm" -> "Thu, Dec 18, 10:00 a.m." */
+export const fmtWhen = (local: string) =>
+  new Date(local).toLocaleString('en-CA', { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })
 export const ago = (iso: string) => {
   const h = Math.max(1, Math.round((Date.now() - new Date(iso).getTime()) / 3_600_000))
   return h < 24 ? `${h} h ago` : `${Math.round(h / 24)} d ago`
 }
 
 export const urgencyLabel = { deadline: 'Date within two weeks', month: 'Within a month', none: 'No fixed date' } as const
+
+export function activityText(a: Activity) {
+  switch (a.kind) {
+    case 'received': return 'Enquiry received through the website'
+    case 'status': return `Status changed to ${statusLabel[a.detail as Status] ?? a.detail}`
+    case 'note': return a.detail
+    case 'follow_up': return a.detail ? `Follow-up set for ${fmtDay(a.detail)}` : 'Follow-up date cleared'
+    case 'appointment': return a.detail ? `Consultation set for ${fmtWhen(a.detail)}` : 'Consultation time cleared'
+  }
+}

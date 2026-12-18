@@ -13,6 +13,8 @@ export interface Area {
   matters: [string, string][]
   bring: string[]
   faq: [string, string][]
+  /** How a typical matter runs, in order. General information for the firm to review, not advice. */
+  process: { title: string; steps: [string, string][] }
   articles: string[]    // article slugs
 }
 
@@ -44,6 +46,13 @@ export const areas: Area[] = [
       ['What costs come on top of the price?', 'Land transfer tax, legal fees and disbursements, title insurance, and adjustments for things like property tax. In Brampton you pay Ontario\u2019s land transfer tax only; the additional municipal tax is a Toronto charge. First-time buyer refunds may apply.'],
       ['What happens on closing day?', 'Lawyers for both sides exchange funds and documents and register the transfer electronically. Once your lawyer confirms registration, your agent can hand over the keys.'],
     ],
+    process: { title: 'Buying a home, step by step', steps: [
+      ['The agreement is signed', 'You and the seller sign the agreement of purchase and sale. Each condition, such as financing or an inspection, has its own deadline.'],
+      ['Conditions are met', 'Once every condition is satisfied or waived, the deal is firm. This is the best point to have a lawyer read the agreement, if you have not already.'],
+      ['Title search and mortgage', 'Your lawyer searches title, checks for liens and work orders, reviews your lender\u2019s mortgage instructions and arranges title insurance.'],
+      ['Signing appointment', 'A few days before closing you sign the documents and provide the balance of the money needed to close.'],
+      ['Closing day', 'The lawyers exchange funds and documents and register the transfer electronically. Once it is registered, the keys are released.'],
+    ] },
     articles: ['costs-of-buying-a-home-in-brampton'],
   },
   {
@@ -73,6 +82,13 @@ export const areas: Area[] = [
       ['How long before I can divorce?', 'Canadian law needs the marriage to have broken down. The usual way to show that is living separate and apart for one year. You do not have to wait a year to settle parenting, support and property.'],
       ['Does it matter whose name is on the house?', 'Less than people expect. Married spouses in Ontario both have a right to live in the matrimonial home, whoever is on title.'],
     ],
+    process: { title: 'A separation, step by step', steps: [
+      ['The date of separation', 'The day you separate matters for support and for dividing property. Write it down.'],
+      ['Financial disclosure', 'Each spouse shares income, assets and debts. An agreement built on incomplete disclosure can later be set aside.'],
+      ['Negotiation', 'Through lawyers, mediation or collaborative practice, you try to settle parenting, support and property without a judge.'],
+      ['Agreement or court', 'A signed and witnessed separation agreement records what you settled. Issues you cannot settle can go to court.'],
+      ['The divorce', 'Once the marriage has broken down, usually shown by one year apart, either spouse can apply for the divorce itself.'],
+    ] },
     articles: ['separation-and-the-matrimonial-home'],
   },
   {
@@ -102,6 +118,13 @@ export const areas: Area[] = [
       ['I have been served with a claim. Now what?', 'Do not set it aside. The deadline to respond is short, 20 days in many cases, and missing it can let the other side win by default. Bring the papers and the date you received them.'],
       ['Is it worth suing?', 'It depends on the amount, the evidence, and whether the other side can pay. Those are the first things to go through, before costs start.'],
     ],
+    process: { title: 'A civil claim, step by step', steps: [
+      ['Demand letter', 'Most disputes start with a letter setting out what is owed and a date to pay or respond.'],
+      ['The claim is issued', 'If that fails, a claim is filed with the court and served on the other side, inside the limitation period.'],
+      ['The defence', 'The other side has a fixed time to file a defence. If they do not, the claimant can ask for judgment without a trial.'],
+      ['Exchanging information', 'In Small Claims Court, a settlement conference with a judge. In the Superior Court, exchanging documents and questioning under oath.'],
+      ['Settlement or trial', 'Most cases settle along the way. Those that do not are decided by a judge at trial.'],
+    ] },
     articles: ['two-year-limitation-period-ontario'],
   },
   {
@@ -131,6 +154,13 @@ export const areas: Area[] = [
       ['Do friends and family need a shareholder agreement?', 'Often more than strangers do. It settles in advance what happens if someone leaves, dies or wants to sell, at a time when nobody wants to raise it.'],
       ['What is a minute book?', 'The corporation\u2019s own record: its directors, shareholders, share issues and major decisions. Banks and buyers ask to see it.'],
     ],
+    process: { title: 'Incorporating, step by step', steps: [
+      ['Plan', 'Decide the name, who owns what, who the directors are, and whether to incorporate federally or in Ontario.'],
+      ['Incorporate', 'File the articles of incorporation. The corporation then exists and has its own number.'],
+      ['Organize', 'Pass by-laws, issue shares, appoint officers and set up the minute book.'],
+      ['Agree', 'Sign a shareholder agreement that covers an owner leaving, a deadlock, or an owner\u2019s death.'],
+      ['Keep it current', 'File annual returns and record major decisions as they happen, not years later.'],
+    ] },
     articles: ['why-a-shareholder-agreement-matters'],
   },
   {
@@ -160,6 +190,13 @@ export const areas: Area[] = [
       ['Does getting married change my will?', 'In Ontario, marriage cancels a will made before it, unless the will says it was made with that marriage in mind. It is one of the first things to check.'],
       ['Are a will and a power of attorney the same thing?', 'No. A will only matters after death. Powers of attorney work while you are alive, if you cannot manage your money or your care yourself.'],
     ],
+    process: { title: 'Settling an estate, step by step', steps: [
+      ['Find the will', 'Locate the original signed will and the death certificate. The executor named in the will takes the lead.'],
+      ['List the estate', 'Make a list of what the person owned and owed, with values at the date of death.'],
+      ['Apply to the court', 'Where banks or the land registry require it, apply for a Certificate of Appointment of Estate Trustee and pay the estate administration tax.'],
+      ['Pay debts and taxes', 'Notify creditors, pay the debts, file the final tax returns, and consider a clearance certificate before distributing.'],
+      ['Distribute', 'Pay out what is left to the beneficiaries, with an account of what came in and what went out.'],
+    ] },
     articles: ['marriage-and-your-will-in-ontario'],
   },
   {
@@ -190,6 +227,13 @@ export const areas: Area[] = [
       ['What if my application was refused?', 'The letter gives reasons, and the options depend on the type of application. Time limits can be short, so bring the letter as soon as you have it.'],
       ['Does a small mistake on a form really matter?', 'It can. A wrong or missing answer can be treated as misrepresentation, which can bar a person from applying again for years.'],
     ],
+    process: { title: 'An immigration application, step by step', steps: [
+      ['Choose the route', 'Work out which program fits: family sponsorship, Express Entry, a permit, or another stream.'],
+      ['Gather documents', 'Collect identity, relationship, education, work and police documents, with certified translations where needed.'],
+      ['Submit', 'File a complete application with the right fees. An incomplete file can be returned without a decision.'],
+      ['Respond to requests', 'Biometrics, medical exams and any request for more information each come with a deadline.'],
+      ['The decision', 'An approval, or a refusal letter with reasons. After a refusal, the options and time limits depend on the type of application.'],
+    ] },
     articles: ['who-can-give-immigration-advice-in-canada'],
   },
 ]

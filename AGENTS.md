@@ -9,7 +9,7 @@ Read before changing things:
 
 ## Stack
 
-React 19, TypeScript (strict, `noUnusedLocals`), Vite 8, Tailwind CSS 4 (configured in CSS, no `tailwind.config`), Motion (`motion/react`), React Router 8, React Hook Form + Zod, Lucide icons. The stack was fixed by the brief, so don't add UI libraries, shadcn, icon packs or animation libraries without asking.
+React 19, TypeScript (strict, `noUnusedLocals`), Vite 8, Tailwind CSS 4 (configured in CSS, no `tailwind.config`), Motion (`motion/react`), React Router 8, React Hook Form + Zod, Lucide icons. Added at the owner's request for the Watermelon components: shadcn (Radix UI, class-variance-authority, `cn`, tw-animate-css), Embla carousel and react-icons. The stack was fixed by the brief, so don't add UI libraries, shadcn, icon packs or animation libraries without asking.
 
 ## Commands
 
@@ -21,9 +21,9 @@ There are no tests and no linter. `npm run build` is the check: it must pass wit
 
 ## Layout
 
-- `src/data/`: all content and facts. `firm.ts` (verified firm facts), `areas.ts` (six practice areas), `articles.ts` (Insights), `routes.ts` (every route: path, title, description, hash id).
+- `src/data/`: all content and facts. `firm.ts` (verified firm facts), `areas.ts` (six practice areas), `articles.ts` (Insights), `routes.ts` (every route: path, title, description, hash id), `consultation.ts` (form choice labels shared with the staff area), `announcement.ts` (the notice strip; `null` hides it) and `testimonials.ts` (empty, so the home section is hidden; read its rules before adding one).
 - `src/pages/`: one component per public page. `src/admin/`: the demo staff area under `/admin`.
-- `src/components/`: `Header`, `Footer`, `Plate` (the SVG line drawings), `blocks.tsx` and `ui.tsx` (shared blocks: `Reveal`, `Accordion`, `Checklist`, `PageHead`, `SplitSection`, `CtaBand`, `Arrow`).
+- `src/components/`: `Footer`, `Plate` (the SVG line drawings), `ui/` (shadcn primitives and the Watermelon components listed under Design), `blocks.tsx` and `ui.tsx` (shared blocks: `Reveal`, `Accordion`, `Checklist`, `PageHead`, `SplitSection`, `CtaBand`, `Arrow`).
 - `src/lib/`: `router.tsx` (browser/hash router and the `A` link), `seo.tsx`, `siteContent.ts` (staff-editable text and images in localStorage), `analytics.ts` (optional Plausible).
 - `src/index.css`: design tokens in `@theme` and the shared classes (`.wrap`, `.btn*`, `.link-draw`, `.plate`, `.field`, ...).
 
@@ -42,6 +42,8 @@ There are no tests and no linter. `npm run build` is the check: it must pass wit
 - Use the tokens (`ivory`, `ink`, `burgundy`, `poche`, `stone`, `hair`, `subtle`, `muted`) and existing classes before writing new CSS. No gradients, cards, photos-as-decoration, gavels or gold.
 - Small secondary text uses `text-subtle`; `text-muted` is for large text only (contrast).
 - Illustrations are new `PlateKind` cases in `Plate.tsx` built with the `ln`/`fl`/`lt` helpers, not image files.
+- shadcn is set up (`components.json`, `@/` alias, `src/lib/utils.ts`). Installed Watermelon components live in `src/components/ui/`: `navigation-7` (the site header), `hero-32` (home hero), `announcement-4` (notice strip), `testimonials-1` (home testimonials) and `cta-4` (rendered by `CtaBand`). Each keeps the registry markup with the firm's content; a comment at the top says what changed. The shadcn theme variables in `index.css` (`--primary`, `--background`, ...) are mapped to the brand colours: keep them in step with `@theme`. Running `shadcn add` again on these files overwrites the adaptations, so diff before accepting.
+- Keep site-wide element rules (`a`, `button`) out of unlayered CSS: unlayered rules beat Tailwind utilities and break the components' colours and sizes.
 - Motion: entrances go through `Reveal` (it respects reduced motion). Anything new must still look right with `prefers-reduced-motion`.
 
 **Accessibility (WCAG 2.2 AA)**
