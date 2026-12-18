@@ -8,6 +8,8 @@
 // Never invent, paraphrase or combine testimonials, and never add ratings or review counts.
 
 export interface Testimonial {
+  /** Optional short line from the client's own words, shown above the quote. */
+  heading?: string
   quote: string
   /** Leave out to publish anonymously. Only with written permission. */
   name?: string

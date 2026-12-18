@@ -8,7 +8,8 @@ import { areaPath, insightPath, routes } from '../data/routes'
 import { Plate } from '../components/Plate'
 import { Arrow, Reveal } from '../components/ui'
 import { CtaBand, Languages } from '../components/blocks'
-import { Testimonials } from '../components/Testimonials'
+import Testimonials1 from '../components/ui/testimonials-1'
+import Hero32 from '../components/ui/hero-32'
 import { SlotImage } from '../components/SlotImage'
 import { parseEm, textFields, useSlot, useText } from '../lib/siteContent'
 
@@ -27,34 +28,18 @@ export default function Home() {
     <>
       <Seo title={r.title} description={r.description} path="/" />
 
-      {/* First viewport */}
-      <section aria-labelledby="home-h" className="flex min-h-[calc(100svh-4.5rem)] flex-col">
-        <div className="wrap grid flex-1 gap-10 py-10 md:grid-cols-12 md:gap-12 md:py-14">
-          <div className="flex flex-col justify-center md:col-span-7">
-            <p className="rise m-0 mb-7 flex items-center gap-3 text-[0.9375rem] text-subtle" style={{ ['--d' as string]: 0 }}>
-              <span aria-hidden="true" className="h-px w-10 flex-none bg-burgundy" />{firm.attorney.licence}
-            </p>
-            <h1 id="home-h" className="display rise m-0 text-[clamp(3rem,7.4vw,6rem)]" style={{ ['--d' as string]: 1 }}>
-              {parseEm(headline).map((p, i) => typeof p === 'string' ? p : <em key={i}>{p.em}</em>)}
-            </h1>
-            <p className="lede rise mb-0 mt-8" style={{ ['--d' as string]: 2 }}>
-              {intro}
-            </p>
-            <div className="rise mt-10 flex flex-wrap items-center gap-x-8 gap-y-5" style={{ ['--d' as string]: 3 }}>
-              <A to="/consultation" id="hero-action" className="btn">Book a consultation <Arrow /></A>
-              <a href={`tel:${firm.phoneTel}`} className="tnum link-draw text-[1.375rem] no-underline">{firm.phone}</a>
-            </div>
-          </div>
-          <div className="md:col-span-5">
-            {hero ? (
-              <div className="curtain h-full min-h-[26rem] overflow-hidden bg-burgundy"><SlotImage id="hero" eager className="h-full min-h-[26rem]" /></div>
-            ) : (
-              <div className="curtain on-dark flex h-full min-h-[26rem] items-center justify-center bg-burgundy p-8 text-ivory md:p-12">
-                <Plate kind="door" className="max-h-[34rem] w-auto max-w-full" />
-              </div>
-            )}
-          </div>
-        </div>
+      {/* First viewport: Watermelon hero-32 */}
+      <section aria-labelledby="home-h">
+        <Hero32
+          eyebrow={<><span aria-hidden="true" className="h-px w-6 flex-none bg-burgundy" />{firm.attorney.licence}</>}
+          title={parseEm(headline).map((p, i) => typeof p === 'string' ? p : <em key={i}>{p.em}</em>)}
+          subtitle={intro}
+          phone={firm.phone}
+          phoneTel={firm.phoneTel}
+          backgroundImage={hero?.src}
+          backgroundAlt={hero?.alt}
+          backgroundPosition={hero ? `${hero.x}% ${hero.y}%` : undefined}
+        />
         <div className="border-t border-hair">
           <dl className="wrap m-0 grid gap-6 py-6 text-[0.9375rem] sm:grid-cols-3">
             <div><dt className="text-subtle">Office</dt><dd className="m-0">{firm.address.street}, {firm.address.city}</dd></div>
@@ -117,7 +102,7 @@ export default function Home() {
         </div>
       </section>
 
-      <Testimonials />
+      <Testimonials1 />
 
       {/* Insights */}
       <section aria-labelledby="ins-h">

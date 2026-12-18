@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react'
 import { A } from '../lib/router'
-import { firm } from '../data/firm'
-import { Arrow } from './ui'
+import { ConsultationCta } from './ui/cta-4'
 
 export function PageHead({ title, children, crumbs }: { title: ReactNode; children?: ReactNode; crumbs?: { to?: string; label: string }[] }) {
   return (
@@ -40,45 +39,9 @@ export function SplitSection({ title, children, tone = 'ivory', id }: { title: R
   )
 }
 
-const nextSteps: [string, string][] = [
-  ['Tell us briefly', 'A few sentences about what is going on, by phone or through the consultation form.'],
-  ['Hear back', 'The firm replies during office hours and tells you whether it can help.'],
-  ['Meet', 'In person in Brampton, by phone or by video, in English, Gujarati or Hindi.'],
-]
-
-/**
- * The consultation call to action at the end of most pages, after Watermelon cta-4: the ask on the left, and a sheet
- * of what happens next that rises into view when the section is hovered or focused.
- */
+/** The closing band on every public page: Watermelon cta-4 (src/components/ui/cta-4.tsx). */
 export function CtaBand({ heading, sub }: { heading: ReactNode; sub?: string }) {
-  return (
-    <section className="group/cta on-dark overflow-hidden bg-burgundy text-ivory" aria-label="Contact">
-      <div className="wrap grid gap-12 pt-16 md:grid-cols-12 md:gap-10 md:pt-24">
-        <div className="md:col-span-6 md:pb-24">
-          <h2 className="display m-0 text-[clamp(2.5rem,5.4vw,4.75rem)]">{heading}</h2>
-          {sub && <p className="mb-0 mt-6 max-w-[44ch] text-ivory/85">{sub}</p>}
-          <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5">
-            <A to="/consultation" className="btn btn-light">Book a consultation <Arrow /></A>
-            <a href={`tel:${firm.phoneTel}`} className="tnum link-draw font-serif text-[clamp(1.75rem,3vw,2.25rem)] leading-none no-underline">{firm.phone}</a>
-          </div>
-          <p className="mb-0 mt-5 text-[0.9375rem] text-ivory/80">{firm.hours.weekdays}. {firm.hours.weekend}.</p>
-        </div>
-        <div className="self-end md:col-span-6 lg:col-span-5 lg:col-start-8">
-          <div className="translate-y-8 bg-ivory px-6 pb-14 pt-7 text-ink transition-transform duration-700 ease-[var(--ease-out)] group-focus-within/cta:translate-y-2 group-hover/cta:translate-y-2 md:px-9 md:pt-9">
-            <p className="m-0 text-[0.875rem] text-subtle">What happens next</p>
-            <ol className="m-0 mt-4 list-none p-0">
-              {nextSteps.map(([t, d], i) => (
-                <li key={t} className="grid grid-cols-[2.25rem_1fr] gap-x-3 border-t border-ink/20 py-4">
-                  <span aria-hidden="true" className="font-serif text-[1.75rem] leading-none text-burgundy">{i + 1}</span>
-                  <span><span className="block font-serif text-[1.5rem] leading-tight">{t}</span><span className="mt-1 block text-[0.9375rem] text-subtle">{d}</span></span>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </div>
-      </div>
-    </section>
-  )
+  return <ConsultationCta title={heading} subtitle={sub} />
 }
 
 export function Facts({ rows }: { rows: [string, ReactNode][] }) {
