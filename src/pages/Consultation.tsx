@@ -66,7 +66,11 @@ export function ConsultationForm({ compact = false }: { compact?: boolean }) {
     } catch { /* optional */ }
   }, [getValues, reset, step])
 
-  useEffect(() => { headingRef.current?.focus({ preventScroll: false }) }, [step, done])
+  const didMountRef = useRef(false)
+  useEffect(() => {
+    if (!didMountRef.current) { didMountRef.current = true; return }
+    headingRef.current?.focus({ preventScroll: false })
+  }, [step, done])
 
   const next = async () => {
     const ok = await trigger(steps[step].fields)
