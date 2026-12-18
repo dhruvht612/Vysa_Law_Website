@@ -52,37 +52,87 @@ function build(kind: PlateKind): ReactNode[] {
       break
     }
     case 'table': {
-      fl(rect(50, 110, 380, 340) + rect(66, 126, 348, 308), true)
-      fl(rect(242, 126, 16, 100)); fl(rect(242, 300, 16, 134))
-      ln('M258 300H328'); ln('M328 300A70 70 0 0 0 258 230', 'thin')
-      ln(circle(150, 280, 38))
-      ln(rect(139, 218, 22, 14)); ln(rect(139, 328, 22, 14)); ln(rect(88, 269, 14, 22)); ln(rect(198, 269, 14, 22))
-      ln(rect(300, 142, 100, 130)); ln(rect(310, 152, 38, 22), 'thin'); ln(rect(352, 152, 38, 22), 'thin'); ln('M300 202H400', 'thin')
-      ln(rect(290, 362, 110, 50)); ln(rect(290, 362, 110, 12), 'thin')
-      lt(rect(66, 126, 176, 308))
-      ln('M50 486H430', 'thin'); tick(50, 486); tick(430, 486)
+      // Family law: a refined balance / scales motif, architectural and calm.
+      ln('M0 500H480')
+      fl(rect(70, 452, 340, 18))
+      fl(rect(226, 170, 28, 282))
+      ln(rect(218, 452, 44, 26), 'thin')
+      ln('M240 170V128', 'thin')
+      ln('M150 176H330')
+      ln('M150 176L122 290M150 176L178 290M330 176L302 290M330 176L358 290')
+      ln('M122 290Q150 338 178 290Z')
+      ln('M302 290Q330 338 358 290Z')
+      fl('M122 290Q150 338 178 290Z')
+      fl('M302 290Q330 338 358 290Z')
+      ln('M136 290Q150 322 164 290', 'thin')
+      ln('M316 290Q330 322 344 290', 'thin')
+      ln(circle(240, 152, 18), 'thin')
+      ln('M240 140V164M228 152H252', 'thin')
+      ln('M104 356H216M264 356H376', 'thin')
+      ln('M104 372H196M284 372H376', 'thin')
+      lt(rect(120, 392, 240, 60))
+      ln(rect(120, 392, 240, 60))
+      ln('M240 392V452', 'thin')
+      ln('M70 536H410', 'thin'); tick(70, 536); tick(410, 536)
       break
     }
     case 'bridge': {
-      ln('M0 520H480')
-      fl(rect(30, 300, 130, 220)); fl(rect(320, 300, 130, 220))
-      fl(rect(110, 262, 260, 34))
-      ln('M160 460L240 296M320 460L240 296')
-      ln('M110 262V222M370 262V222M110 222H370')
-      for (let x = 142; x < 370; x += 32) ln(`M${x} 222V262`, 'thin')
-      ln('M160 380H320', 'thin'); ln('M160 372V388M320 372V388', 'thin')
-      for (const y of [490, 504]) ln(`M170 ${y}q10 -7 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0`, 'thin')
-      lt(rect(160, 296, 160, 224))
+      // Civil litigation: courthouse / courtroom architecture.
+      ln('M0 500H480')
+      fl(rect(60, 460, 360, 20))
+      fl(rect(84, 430, 312, 16))
+      fl(rect(84, 214, 312, 20))
+      ln(rect(84, 214, 312, 20))
+      for (let k = 0; k < 6; k++) {
+        const x = 104 + k * 48
+        fl(rect(x, 234, 24, 196))
+        ln(rect(x, 234, 24, 196))
+        ln(`M${x + 7} 242V422M${x + 17} 242V422`, 'thin')
+        ln(rect(x - 4, 226, 32, 8), 'thin')
+        ln(rect(x - 4, 430, 32, 8), 'thin')
+      }
+      fl('M60 214L240 96L420 214Z')
+      lt('M90 206L240 118L390 206Z')
+      ln('M90 206L240 118L390 206Z', 'thin')
+      ln(rect(96, 186, 288, 10), 'thin')
+      ln(circle(240, 164, 18), 'thin')
+      ln('M240 152V176M233 176H247M228 160H252M228 160L224 168M228 160L232 168M252 160L248 168M252 160L256 168', 'thin')
+      lt(rect(190, 320, 100, 110))
+      ln(rect(190, 320, 100, 110))
+      ln('M240 320V430', 'thin')
+      ln('M60 536H420', 'thin'); tick(60, 536); tick(420, 536)
       break
     }
     case 'frame': {
+      // Business law: geometric corporate building.
       ln('M0 500H480')
-      for (const x of [56, 176, 296, 416]) { fl(rect(x, 150, 16, 350)); ln(rect(x - 7, 494, 30, 6), 'thin') }
-      fl(rect(56, 150, 376, 16)); fl(rect(56, 310, 376, 14))
-      ln('M56 150V130H432V150')
-      ln('M192 166L296 310M296 166L192 310M192 324L296 500M296 324L192 500', 'thin')
-      lt(rect(312, 324, 104, 176))
-      ln('M56 536H432', 'thin'); tick(56, 536); tick(432, 536)
+      fl(rect(96, 130, 170, 370))
+      ln(rect(96, 130, 170, 370))
+      fl(rect(266, 210, 118, 290))
+      ln(rect(266, 210, 118, 290))
+      fl(rect(126, 100, 40, 30))
+      ln(rect(126, 100, 40, 30))
+      for (let r = 0; r < 5; r++) {
+        for (let c = 0; c < 3; c++) {
+          const x = 116 + c * 46
+          const y = 160 + r * 58
+          lt(rect(x, y, 28, 34))
+          ln(rect(x, y, 28, 34), 'thin')
+        }
+      }
+      for (let r = 0; r < 4; r++) {
+        for (let c = 0; c < 2; c++) {
+          const x = 286 + c * 40
+          const y = 244 + r * 56
+          lt(rect(x, y, 24, 30))
+          ln(rect(x, y, 24, 30), 'thin')
+        }
+      }
+      lt(rect(156, 430, 50, 70))
+      ln(rect(156, 430, 50, 70))
+      ln('M300 430H360M300 450H348M300 470H360', 'thin')
+      ln('M96 130H266M266 210H384', 'thin')
+      ln('M72 536H408', 'thin'); tick(72, 536); tick(408, 536)
       break
     }
     case 'arch': {
@@ -101,16 +151,36 @@ function build(kind: PlateKind): ReactNode[] {
       break
     }
     case 'stair': {
-      let d = 'M30 500', x = 30, y = 500
-      for (let k = 0; k < 8; k++) { y -= 26; d += `V${y}`; x += 34; d += `H${x}` }
-      d += `H440V500Z`
-      fl(d)
-      fl(rect(402, 60, 38, 92))
-      lt('M402 152L480 112V292H402Z')
-      ln('M402 152V292', 'thin')
-      ln('M0 500H30')
-      ln('M30 430L302 222', 'thin'); ln('M64 474V404M166 396V326M302 266V222', 'thin')
-      ln('M440 500H480', 'thin')
+      // Immigration: architectural gateway / doorway.
+      ln('M0 500H480')
+      fl(rect(56, 140, 52, 360))
+      fl(rect(372, 140, 52, 360))
+      fl(rect(56, 118, 368, 28))
+      ln(rect(56, 118, 368, 28))
+      ln(rect(44, 488, 392, 12), 'thin')
+      const ax = 130, ay = 500, aw = 220, ah = 290
+      ln(`M${ax} ${ay}V${ay - ah + 110}A${aw / 2} ${aw / 2} 0 0 1 ${ax + aw} ${ay - ah + 110}V${ay}`)
+      const ix = ax + 28, iw = aw - 56, ih = ah - 30
+      lt(`M${ix} ${ay}V${ay - ih + 90}A${iw / 2} ${iw / 2} 0 0 1 ${ix + iw} ${ay - ih + 90}V${ay}Z`)
+      ln(`M${ix} ${ay}V${ay - ih + 90}A${iw / 2} ${iw / 2} 0 0 1 ${ix + iw} ${ay - ih + 90}V${ay}`, 'thin')
+      for (let k = 1; k <= 6; k++) {
+        const a = k * 25.7
+        const r1 = iw / 2, r2 = aw / 2
+        const cxm = 240, cym = ay - ih + 90
+        const x1 = cxm + r1 * Math.cos(((180 - a) * Math.PI) / 180)
+        const y1 = cym - r1 * Math.sin(((180 - a) * Math.PI) / 180)
+        const x2 = cxm + r2 * Math.cos(((180 - a) * Math.PI) / 180)
+        const y2 = cym - r2 * Math.sin(((180 - a) * Math.PI) / 180)
+        ln(`M${f(x1)} ${f(y1)}L${f(x2)} ${f(y2)}`, 'thin')
+      }
+      fl(rect(210, 360, 60, 140))
+      ln(rect(210, 360, 60, 140))
+      ln('M240 360V500', 'thin')
+      ln(circle(250, 434, 3), 'thin')
+      ln('M150 500H330M164 486H316M178 472H302', 'thin')
+      fl(rect(228, 188, 24, 28))
+      ln(rect(228, 188, 24, 28))
+      ln('M56 536H424', 'thin'); tick(56, 536); tick(424, 536)
       break
     }
     case 'court': {

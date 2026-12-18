@@ -226,3 +226,12 @@ body{margin:0;background:var(--color-ivory);color:var(--color-ink);font-family:v
     @apply bg-background text-foreground;}
   html {
     @apply font-sans;}}
+/* practice areas explorer (home) */
+.area-panel-photo{transform-origin:center 45%;animation:areaPhotoSlow 18s ease-in-out infinite alternate;will-change:transform}
+@keyframes areaPhotoSlow{0%{transform:scale(1) translate3d(0,0,0)}100%{transform:scale(1.06) translate3d(-1.5%, -1%, 0)}}
+.area-plate-float{animation:areaPlateFloat 12s ease-in-out infinite alternate}
+@keyframes areaPlateFloat{0%{transform:translate3d(0,0,0)}100%{transform:translate3d(0,-8px,0)}}
+.area-plate .ln{stroke:rgba(247,246,242,.9)}
+.area-plate .ln.thin{stroke:rgba(247,246,242,.62)}
+.area-plate .fl{fill:rgba(42,15,21,.45);stroke:rgba(247,246,242,.75)}
+.area-plate .lt{fill:rgba(247,246,242,.10)}
