@@ -22,7 +22,7 @@ React 19, TypeScript, Vite, Tailwind CSS 4, Motion, React Router, React Hook For
   notice are drafts written from general knowledge of Ontario law. Trupti Vyas should read and
   correct them before publication. Nothing here is a testimonial, statistic or award.
 - **Land transfer tax rates.** The estimator at `/resources/closing-costs` uses the Ontario and
-  Toronto rates in `src/lib/closingCosts.ts` (dated April 2024). Confirm them against the official
+  Toronto rates in `src/lib/closingCosts.ts` (checked December 2026; Toronto raised its brackets over $3 million on April 1, 2026). Confirm them against the official
   pages linked there before launch and whenever either government changes them, then run
   `node --experimental-strip-types scripts/check-closing-costs.ts`.
 - **Process guides.** The "How it usually goes" steps in `src/data/areas.ts` are general drafts,

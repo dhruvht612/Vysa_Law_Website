@@ -105,7 +105,7 @@ export default function ClosingCosts() {
 
           <div className="mt-10 grid gap-3 text-[0.9375rem] text-subtle">
             <p className="m-0"><strong className="font-medium text-ink">An estimate, not advice.</strong> It uses the rates published as of {RATES_AS_OF} for a home with one or two single-family residences, and assumes you qualify for any relief you tick. It is general information, not legal or tax advice, and using it does not make Vyas Law your lawyer. The firm will confirm the figures for your purchase.</p>
-            <p className="m-0">Not included: the down payment, and the mortgage default insurance premium (usually added to the mortgage). If your mortgage is insured, Ontario charges 8% sales tax on that premium, payable on closing.</p>
+            <p className="m-0">Not included: the down payment, HST on a newly built home, and the mortgage default insurance premium (usually added to the mortgage). If your mortgage is insured, Ontario charges 8% sales tax on that premium, payable on closing.</p>
             <p className="m-0">Sources: <a href="https://www.ontario.ca/document/land-transfer-tax" className="link" target="_blank" rel="noopener noreferrer">Ontario land transfer tax</a> and <a href="https://www.toronto.ca/services-payments/property-taxes-utilities/municipal-land-transfer-tax-mltt/" className="link" target="_blank" rel="noopener noreferrer">Toronto municipal land transfer tax</a>. See also <A to="/insights/costs-of-buying-a-home-in-brampton" className="link">what buying a home in Brampton costs</A>.</p>
           </div>
         </section>

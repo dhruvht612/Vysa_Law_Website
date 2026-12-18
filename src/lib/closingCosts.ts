@@ -1,9 +1,10 @@
 // Land transfer tax for a home in Ontario. Pure functions, no imports, so scripts/check-closing-costs.ts can run it with plain node.
-// Rates as published by the Government of Ontario and the City of Toronto (Toronto's top brackets from April 1, 2024).
+// Rates as published by the Government of Ontario and the City of Toronto (Toronto's brackets over $3 million as shown
+// on the City's MLTT page in December 2026; they changed again on April 1, 2026).
 // The firm must confirm these before launch and whenever either government changes them.
 // Sources: https://www.ontario.ca/document/land-transfer-tax and https://www.toronto.ca/services-payments/property-taxes-utilities/municipal-land-transfer-tax-mltt/
 
-export const RATES_AS_OF = 'April 2024'
+export const RATES_AS_OF = 'December 2026'
 
 /** [upper limit of the band, rate]. Last band runs to Infinity. */
 export type Band = readonly [number, number]
@@ -12,7 +13,7 @@ export type Band = readonly [number, number]
 export const ONTARIO_BANDS: Band[] = [[55_000, 0.005], [250_000, 0.01], [400_000, 0.015], [2_000_000, 0.02], [Infinity, 0.025]]
 export const TORONTO_BANDS: Band[] = [
   [55_000, 0.005], [250_000, 0.01], [400_000, 0.015], [2_000_000, 0.02], [3_000_000, 0.025],
-  [4_000_000, 0.035], [5_000_000, 0.045], [10_000_000, 0.055], [20_000_000, 0.065], [Infinity, 0.075],
+  [4_000_000, 0.044], [5_000_000, 0.0545], [10_000_000, 0.065], [20_000_000, 0.0755], [Infinity, 0.086],
 ]
 export const ONTARIO_FIRST_TIME_REFUND = 4_000
 export const TORONTO_FIRST_TIME_REBATE = 4_475
