@@ -40,12 +40,45 @@ export default function Home() {
           backgroundAlt={hero?.alt}
           backgroundPosition={hero ? `${hero.x}% ${hero.y}%` : undefined}
         />
-        <div className="border-t border-hair">
-          <dl className="wrap m-0 grid gap-6 py-6 text-[0.9375rem] sm:grid-cols-3">
-            <div><dt className="text-subtle">Office</dt><dd className="m-0">{firm.address.street}, {firm.address.city}</dd></div>
-            <div><dt className="text-subtle">Hours</dt><dd className="m-0">{firm.hours.weekdays}. {firm.hours.weekend}.</dd></div>
-            <div><dt className="text-subtle">Languages</dt><dd className="m-0">English, <span lang="gu" className="lang-gu">ગુજરાતી</span>, <span lang="hi" className="lang-hi">हिन्दी</span></dd></div>
-          </dl>
+        <div className="border-t border-hair bg-ivory">
+          <div className="office-marquee py-6 text-[0.9375rem]" aria-label="Office information">
+            <div className="office-marquee-track">
+              <dl className="office-marquee-group m-0">
+                <div className="office-marquee-item">
+                  <dt className="text-subtle">Office</dt>
+                  <dd className="m-0">{firm.address.street}, {firm.address.city}</dd>
+                </div>
+                <span className="office-marquee-sep" aria-hidden="true" />
+                <div className="office-marquee-item">
+                  <dt className="text-subtle">Hours</dt>
+                  <dd className="m-0">{firm.hours.weekdays}. {firm.hours.weekend}.</dd>
+                </div>
+                <span className="office-marquee-sep" aria-hidden="true" />
+                <div className="office-marquee-item">
+                  <dt className="text-subtle">Languages</dt>
+                  <dd className="m-0">English, <span lang="gu" className="lang-gu">ગુજરાતી</span>, <span lang="hi" className="lang-hi">हिन्दी</span></dd>
+                </div>
+                <span className="office-marquee-sep" aria-hidden="true" />
+              </dl>
+              <dl className="office-marquee-group m-0" aria-hidden="true">
+                <div className="office-marquee-item">
+                  <dt className="text-subtle">Office</dt>
+                  <dd className="m-0">{firm.address.street}, {firm.address.city}</dd>
+                </div>
+                <span className="office-marquee-sep" aria-hidden="true" />
+                <div className="office-marquee-item">
+                  <dt className="text-subtle">Hours</dt>
+                  <dd className="m-0">{firm.hours.weekdays}. {firm.hours.weekend}.</dd>
+                </div>
+                <span className="office-marquee-sep" aria-hidden="true" />
+                <div className="office-marquee-item">
+                  <dt className="text-subtle">Languages</dt>
+                  <dd className="m-0">English, <span lang="gu" className="lang-gu">ગુજરાતી</span>, <span lang="hi" className="lang-hi">हिन्दी</span></dd>
+                </div>
+                <span className="office-marquee-sep" aria-hidden="true" />
+              </dl>
+            </div>
+          </div>
         </div>
       </section>
 

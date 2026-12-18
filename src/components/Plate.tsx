@@ -144,9 +144,9 @@ function build(kind: PlateKind): ReactNode[] {
   return out
 }
 
-export function Plate({ kind, className = '', ink = false }: { kind: PlateKind; className?: string; ink?: boolean }) {
+export function Plate({ kind, className = '', ink = false, delayMs = 0 }: { kind: PlateKind; className?: string; ink?: boolean; delayMs?: number }) {
   return (
-    <svg className={`plate ${ink ? 'ink' : ''} ${className}`} viewBox={boxes[kind] ?? '0 0 480 560'} aria-hidden="true" focusable="false">
+    <svg className={`plate ${ink ? 'ink' : ''} ${className}`} viewBox={boxes[kind] ?? '0 0 480 560'} aria-hidden="true" focusable="false" style={delayMs ? ({ ['--plate-delay' as string]: `${delayMs}ms` } as CSSProperties) : undefined}>
       {build(kind)}
     </svg>
   )
