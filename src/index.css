@@ -113,6 +113,20 @@ body{margin:0;background:var(--color-ivory);color:var(--color-ink);font-family:v
 @keyframes draw{to{stroke-dashoffset:0}}
 @keyframes fade{to{opacity:1}}
 
+/* footer courthouse centerpiece */
+.footer-court{max-width:100%;margin-inline:auto;filter:drop-shadow(0 -10px 34px rgba(0,0,0,.18));transform-origin:center bottom}
+.footer-court .ln{stroke:rgba(247,246,242,.9)}
+.footer-court .ln.thin{stroke:rgba(247,246,242,.56)}
+.footer-court .fl{fill:rgba(75,27,38,.72);stroke:rgba(247,246,242,.84)}
+.footer-court .lt{fill:rgba(247,246,242,.09)}
+.footer-cta-panel{backdrop-filter:blur(2px)}
+@media (max-width: 767px){
+  .footer-court{min-width:118%;margin-inline:-9%}
+}
+@media (min-width: 1280px){
+  .footer-court{max-width:1380px}
+}
+
 /* index rows */
 .row-hover{transition:background-color .3s,color .3s,padding .35s var(--ease-out)}
 .row-hover:hover,.row-hover:focus-visible{background:var(--color-burgundy);color:var(--color-ivory);padding-inline:1.25rem;margin-inline:-1.25rem}
